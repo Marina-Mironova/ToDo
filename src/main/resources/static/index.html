@@ -363,6 +363,15 @@
 
     }
 
+        // Добавление задачи по нажатию Enter
+const taskInput = document.getElementById("taskTitle");
+
+taskInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        addTask();
+    }
+});
+
 
     // =========================
     // Удаление задачи
@@ -656,6 +665,8 @@
 
     loadTasks();
 }
+
+
 
 </script>
 
