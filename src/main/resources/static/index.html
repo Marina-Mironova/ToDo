@@ -122,9 +122,7 @@
     <h1 class="mb-4">Todo List</h1>
 
     <!-- Добавление задачи -->
-
     <div class="input-group mb-3">
-
         <input
                 type="text"
                 id="taskTitle"
@@ -134,66 +132,62 @@
         <button
                 id="addButton"
                 class="btn btn-primary">
-
             Добавить
-
         </button>
-
     </div>
 
-
-    <!-- Фильтры -->
-
+    <!-- Переключение вида -->
     <div class="mb-3">
-
-        <button id="allTasksButton"
-                class="btn btn-secondary">
-
-            Все
-
+        <button id="listViewButton" class="btn btn-primary">
+            Список
         </button>
 
-        <button id="activeTasksButton"
-                class="btn btn-warning">
-
-            Активные
-
+        <button id="kanbanViewButton" class="btn btn-outline-primary">
+            Канбан
         </button>
+    </div>
 
-        <button id="completedTasksButton"
-                class="btn btn-success">
+    <!-- Вид со списком и фильтрами -->
+    <div id="listView">
 
-            Выполненные
+        <!-- Фильтры -->
+        <div class="mb-3">
+            <button id="allTasksButton" class="btn btn-secondary">
+                Все
+            </button>
 
-        </button>
+            <button id="activeTasksButton" class="btn btn-warning">
+                Активные
+            </button>
+
+            <button id="completedTasksButton" class="btn btn-success">
+                Выполненные
+            </button>
+        </div>
+
+        <!-- Список задач -->
+        <ul id="taskList" class="list-group"></ul>
 
     </div>
 
+    <!-- Kanban-доска -->
+    <div id="kanbanBoard" class="kanban-board" style="display: none;">
 
-    <!-- Список задач -->
+        <div class="kanban-column" data-status="TODO">
+            <h3>Запланированные</h3>
+            <div class="kanban-tasks"></div>
+        </div>
 
-    <ul id="taskList"
-        class="list-group">
+        <div class="kanban-column" data-status="IN_PROGRESS">
+            <h3>В процессе</h3>
+            <div class="kanban-tasks"></div>
+        </div>
 
-    </ul>
+        <div class="kanban-column" data-status="DONE">
+            <h3>Выполненные</h3>
+            <div class="kanban-tasks"></div>
+        </div>
 
-</div>
-
-<div id="kanbanBoard" class="kanban-board">
-
-    <div class="kanban-column" data-status="TODO">
-        <h3>Запланированные</h3>
-        <div class="kanban-tasks"></div>
-    </div>
-
-    <div class="kanban-column" data-status="IN_PROGRESS">
-        <h3>В процессе</h3>
-        <div class="kanban-tasks"></div>
-    </div>
-
-    <div class="kanban-column" data-status="DONE">
-        <h3>Выполненные</h3>
-        <div class="kanban-tasks"></div>
     </div>
 
 </div>
