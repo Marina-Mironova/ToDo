@@ -524,11 +524,15 @@ taskInput.addEventListener("keydown", function(event) {
         });
 
 
-    // =========================
-    // Старт приложения
-    // =========================
+// =========================
+// Старт приложения
+// =========================
 
-    loadTasks();
+// Настраиваем перетаскивание один раз
+setupKanbanDropHandlers();
+
+// Загружаем задачи
+loadTasks();
 
 
     function renderKanban(tasks) {
@@ -598,26 +602,44 @@ taskInput.addEventListener("keydown", function(event) {
     });
 
 
-    // Настраиваем drop для колонок
+
+
+}
+
+// =========================
+// Настройка перетаскивания Kanban
+// =========================
+
+function setupKanbanDropHandlers() {
+
+    const columns =
+        document.querySelectorAll(".kanban-column");
+
     columns.forEach(column => {
 
+        // Когда карточку перетаскивают над колонкой
         column.addEventListener("dragover", (event) => {
 
             event.preventDefault();
-            column.classList.add("drag-over");
 
+            column.classList.add("drag-over");
 
         });
 
+
+        // Когда карточка покидает колонку
         column.addEventListener("dragleave", () => {
 
             column.classList.remove("drag-over");
 
         });
 
+
+        // Когда карточку отпускают над колонкой
         column.addEventListener("drop", async (event) => {
 
             event.preventDefault();
+
             column.classList.remove("drag-over");
 
             const taskId =
@@ -625,6 +647,8 @@ taskInput.addEventListener("keydown", function(event) {
 
             const newStatus =
                 column.dataset.status;
+
+            if (!taskId) return;
 
             await updateTaskStatus(
                 taskId,
@@ -634,7 +658,6 @@ taskInput.addEventListener("keydown", function(event) {
         });
 
     });
-
 
 }
 
