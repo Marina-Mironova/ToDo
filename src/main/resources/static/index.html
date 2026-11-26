@@ -110,6 +110,27 @@
     border: 1px solid #adb5bd;
 
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    /* Новые свойства */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+
+/* Текст задачи */
+.kanban-card-title {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* Контейнер кнопок */
+.kanban-card-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
 }
     </style>
 
@@ -583,35 +604,120 @@ loadTasks();
         }
 
 
-        const card =
-            document.createElement("div");
+        // =========================
+// Создание карточки Kanban
+// =========================
 
-        card.className = "kanban-card";
+const card =
+    document.createElement("div");
 
-        card.textContent = task.title;
-
-        // Разрешаем перетаскивание
-        card.draggable = true;
-
-        // Запоминаем ID задачи
-        card.dataset.taskId = task.id;
+card.className = "kanban-card";
 
 
-        // Начало перетаскивания
-        card.addEventListener("dragstart", (event) => {
+// Текст задачи
+const title =
+    document.createElement("span");
 
-            event.dataTransfer.setData(
-                "taskId",
-                task.id
-            );
+title.className = "kanban-card-title";
 
-        });
+title.textContent = task.title;
 
 
-        column
-            .querySelector(".kanban-tasks")
-            .appendChild(card);
+// Контейнер кнопок
+const buttonGroup =
+    document.createElement("div");
 
+buttonGroup.className = "kanban-card-actions";
+
+
+// =========================
+// Кнопка редактирования
+// =========================
+
+const editButton =
+    document.createElement("button");
+
+editButton.type = "button";
+
+editButton.textContent = "✏️";
+
+editButton.title = "Редактировать задачу";
+
+editButton.className =
+    "btn btn-sm btn-outline-primary";
+
+editButton.addEventListener("click", (event) => {
+
+    event.stopPropagation();
+
+    editTask(task.id, task.title);
+
+});
+
+
+// =========================
+// Кнопка удаления
+// =========================
+
+const deleteButton =
+    document.createElement("button");
+
+deleteButton.type = "button";
+
+deleteButton.textContent = "❌";
+
+deleteButton.title = "Удалить задачу";
+
+deleteButton.className =
+    "btn btn-sm btn-outline-danger";
+
+deleteButton.addEventListener("click", (event) => {
+
+    event.stopPropagation();
+
+    deleteTask(task.id);
+
+});
+
+
+// Добавляем кнопки в контейнер
+buttonGroup.appendChild(editButton);
+
+buttonGroup.appendChild(deleteButton);
+
+
+// Добавляем текст и кнопки в карточку
+card.appendChild(title);
+
+card.appendChild(buttonGroup);
+
+
+// =========================
+// Перетаскивание карточки
+// =========================
+
+// Разрешаем перетаскивание
+card.draggable = true;
+
+// Запоминаем ID задачи
+card.dataset.taskId = task.id;
+
+
+// Начало перетаскивания
+card.addEventListener("dragstart", (event) => {
+
+    event.dataTransfer.setData(
+        "taskId",
+        task.id
+    );
+
+});
+
+
+// Добавляем карточку в колонку
+column
+    .querySelector(".kanban-tasks")
+    .appendChild(card);
     });
 
 
