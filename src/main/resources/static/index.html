@@ -501,6 +501,25 @@ taskInput.addEventListener("keydown", function(event) {
     // Обработчики кнопок
     // =========================
 
+    // =========================
+// Переключение видов
+// =========================
+
+const listView = document.getElementById("listView");
+const kanbanBoard = document.getElementById("kanbanBoard");
+
+document.getElementById("listViewButton")
+    .addEventListener("click", () => {
+        listView.style.display = "block";
+        kanbanBoard.style.display = "none";
+    });
+
+document.getElementById("kanbanViewButton")
+    .addEventListener("click", () => {
+        listView.style.display = "none";
+        kanbanBoard.style.display = "flex";
+    });
+
     document.getElementById("addButton")
         .addEventListener("click", addTask);
 
